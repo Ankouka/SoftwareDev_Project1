@@ -32,7 +32,7 @@ def users_signin():
             login_user(user)
 
             # Check if the user has admin privileges
-            if request.form.get("id") == "tmota" and request.form.get("passwd") == "1":
+            if request.form.get("id") == "admin" and request.form.get("passwd") == "qwerty_4321@":
                 return redirect(url_for('admin_all_orders'))
             else:
                 return redirect(url_for('user_orders'))
@@ -161,13 +161,13 @@ def delete_order(order_id):
     db.session.commit()
     return render_template('products.html', item=item)
 
-@app.route('/change_status/<int:order_id>', methods=['GET', 'POST'])
+@app.route('/change_status/<order_id>', methods=['GET', 'POST'])
 @login_required
 def change_status(order_id):
     order = Order.query.get(order_id)
     return render_template('change_status.html', order=order)
 
-@app.route('/update_status/<int:order_id>', methods=['GET', 'POST'])
+@app.route('/update_status/<order_id>', methods=['GET', 'POST'])
 @login_required
 def update_status(order_id):
     order = Order.query.get(order_id)
@@ -234,7 +234,7 @@ def create_order():
                               user_id=current_user.id, status="Ordered", items=items, quantities=quantities)
             db.session.add(new_order)
             db.session.commit()
-            if current_user.id == "tmota":
+            if current_user.id == "admin":
                 return redirect(url_for('admin_all_orders'))
             return redirect(url_for('user_orders'))
     else:
@@ -248,7 +248,7 @@ def view_order():
         order_id = request.args.get("order_id")
     except:
         flash("Invalid input!")
-        if current_user.id == "tmota":
+        if current_user.id == "admin":
             return redirect(url_for('admin_all_orders'))
         return redirect(url_for('user_orders'))
     order = Order.query.get(order_id)
@@ -264,6 +264,6 @@ def view_order():
 @app.route('/order_return')
 @login_required
 def order_return():
-    if current_user.id == "tmota":
+    if current_user.id == "admin":
         return redirect(url_for('admin_all_orders'))
     return redirect(url_for('user_orders'))

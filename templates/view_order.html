@@ -21,7 +21,7 @@
             </tr>
         {% endfor %}
     </table>
-    {% if user_id == "tmota" %}
+    {% if user_id == "admin" %}
         <button type="button" class="button" onclick=simple_action("{{ url_for('change_status', order_id=order.id) }}")>Change Status</button>
     {% endif %}
     <p />
